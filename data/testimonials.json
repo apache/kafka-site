@@ -1029,6 +1029,6 @@
     "link": "https://www.gameserverkings.com/",
     "logo": "gameserverkings.svg",
     "logoBgColor": "#FFFFFF",
-    "description": "GameServerKings uses Apache Kafka as the event transport for its self-hosted Sentry deployment, which helps monitor its game hosting platform."
+    "description": "GameServerKings uses Apache Kafka as an event bus between its game server nodes."
   }  
 ]
