@@ -1024,5 +1024,11 @@
     "logo": "juit.svg",
     "logoBgColor": "#FFFFFF",
     "description": "JUIT is a Brazilian legaltech whose platform unifies case-law search, jurimetrics, and knowledge management across court decisions, administrative and regulatory sources, legislation, and legal doctrine. Apache Kafka is the central nervous system of our data processing: every document we collect flows through Kafka in a streaming pipeline that continuously ingests, classifies, and enriches legal content with proprietary NLP, keeping our knowledge base updated in near real time."
-  }  
+  },
+  {
+    "link": "https://www.affenhand.de/",
+    "logo": "affenhand.svg",
+    "logoBgColor": "#FFFFFF",
+    "description": "Affenhand, a German online shop for gym and home training equipment, uses Apache Kafka as the event backbone between its WooCommerce storefronts, Apache NiFi and its monitoring. Web server access logs and product, stock and order events flow through Kafka into Apache Druid for traffic and bot analysis and into Apache Flink for real-time alerts. A write-up (in German) is available at <a href='https://pw.is/apache-kafka-onlineshop/'>pw.is</a>."
+  }
 ]
