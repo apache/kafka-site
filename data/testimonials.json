@@ -1024,5 +1024,17 @@
     "logo": "juit.svg",
     "logoBgColor": "#FFFFFF",
     "description": "JUIT is a Brazilian legaltech whose platform unifies case-law search, jurimetrics, and knowledge management across court decisions, administrative and regulatory sources, legislation, and legal doctrine. Apache Kafka is the central nervous system of our data processing: every document we collect flows through Kafka in a streaming pipeline that continuously ingests, classifies, and enriches legal content with proprietary NLP, keeping our knowledge base updated in near real time."
-  }  
+  },
+  {
+    "link": "https://internetdata.io/?utm_source=kafka&utm_medium=referral&utm_campaign=listing",
+    "logo": "internetdata.svg",
+    "logoBgColor": "#FFFFFF",
+    "description": "InternetData provides IP address, ASN and domain data through an API and downloadable databases. It uses Apache Kafka to stream events from its services into its data lake."
+  },
+  {
+    "link": "https://vpndetection.io/?utm_source=kafka&utm_medium=referral&utm_campaign=listing",
+    "logo": "vpndetection.svg",
+    "logoBgColor": "#FFFFFF",
+    "description": "VPNDetection tells whether an IP address belongs to a VPN, proxy, Tor or hosting network. It uses Apache Kafka to stream events from its services into its data lake."
+  }
 ]
