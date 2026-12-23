@@ -1024,5 +1024,11 @@
     "logo": "juit.svg",
     "logoBgColor": "#FFFFFF",
     "description": "JUIT is a Brazilian legaltech whose platform unifies case-law search, jurimetrics, and knowledge management across court decisions, administrative and regulatory sources, legislation, and legal doctrine. Apache Kafka is the central nervous system of our data processing: every document we collect flows through Kafka in a streaming pipeline that continuously ingests, classifies, and enriches legal content with proprietary NLP, keeping our knowledge base updated in near real time."
-  }  
+  },
+  {
+    "link": "https://paymos.io/",
+    "logo": "paymos.svg",
+    "logoBgColor": "#FFFFFF",
+    "description": "Paymos is a crypto payment processor for merchants supporting stablecoin and gold-backed asset invoices, payment channels, and withdrawals across 13 networks. We maintain the open-source <a href='https://github.com/Paymos-labs/kafka-connect-paymos'>Paymos Connector for Apache Kafka Connect</a> (zero-dependency Java 17 source and sink connectors) so merchants can ingest verified HMAC-SHA256 payment webhooks into Kafka topics and drive invoice creation and cancellation from event-driven order pipelines."
+  }
 ]
