@@ -543,5 +543,13 @@
     "linkedIn": "https://www.linkedin.com/in/smjn",
     "twitter": null,
     "github": "https://github.com/smjn"
+  },
+  {
+    "image": "/images/arnabnandy.jpg",
+    "name": "Arnab Nandy",
+    "title": "Committer",
+    "linkedIn": "https://www.linkedin.com/in/nandyarnab/",
+    "twitter": "https://x.com/arnabnandy2",
+    "github": "https://github.com/arnabnandy7"
   }
 ]
