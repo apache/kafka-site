@@ -135,6 +135,10 @@ Once you update the parameters above, the following are **automatically** update
 - The search index automatically includes the latest version directory (no manual update needed)
 - Configured via offline search template `assets/json/offline-search-index.json`
 
+**Javadoc Canonical URLs:**
+- `make build` adds a canonical URL to every Javadoc page, pointing search engines to the newest released version of that page
+- The build fails if a canonical URL is missing or points to a page that doesn't exist
+
 
 ### Managing Testimonials and Committers
 

@@ -32,6 +32,8 @@ build:
 	docker run --rm -v $(PWD):/src $(DOCKER_IMAGE) \
 		--minify \
 		--destination $(OUTPUT_DIR)
+	docker run --rm -v $(PWD):/src --entrypoint node $(DOCKER_IMAGE) \
+		scripts/add-javadoc-canonical-urls.mjs $(OUTPUT_DIR)
 
 # Serve the site locally using Docker (development)
 serve: 
