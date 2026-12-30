@@ -251,6 +251,15 @@ When the site is built, Hugo identifies the context of the current page (e.g., a
     ```
     *Implemented via the Render Hook: `layouts/_default/_markup/render-link.html`*
 
+    The same hook rewrites GitHub-style relative links so they also work on the site. Each page is published as a directory (`security-model.md` -> `/security/security-model/`), which makes a sibling link written for the file one level too deep in the browser. A destination ending in `.md` drops that suffix and gains one `../`. Extensionless links such as `../security-model` are left as-is.
+
+    ```markdown
+    [core security model](security-model.md)
+    => ../security-model
+    [Parallelism Model](../architecture.md#streams_architecture_tasks)
+    => ../../architecture#streams_architecture_tasks
+    ```
+
 2.  **Include HTML Shortcode**:
     Use `{version}` in the `file` path for the `include-html` shortcode.
     ```markdown

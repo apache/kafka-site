@@ -11,6 +11,25 @@
 {{- end -}}
 {{- $dest = replace $dest "{version}" $version -}}
 {{- end -}}
+{{- /*
+  GitHub resolves links against the markdown file (security-model.md -> a sibling file).
+  The site publishes each page as a directory (/security/security-model/), so the same
+  link is one level too deep. Rewrite relative *.md destinations and leave the
+  existing extensionless site links (../security-model) unchanged.
+*/ -}}
+{{- $base := $dest -}}
+{{- $suffix := "" -}}
+{{- if strings.Contains $dest "#" -}}
+{{- $base = index (split $dest "#") 0 -}}
+{{- $suffix = substr $dest (len $base) -}}
+{{- end -}}
+{{- if and (not (strings.HasPrefix $base "http")) (not (strings.HasPrefix $base "/")) (strings.HasSuffix $base ".md") -}}
+{{- $base = strings.TrimSuffix ".md" $base -}}
+{{- if strings.HasPrefix $base "./" -}}
+{{- $base = strings.TrimPrefix "./" $base -}}
+{{- end -}}
+{{- $dest = printf "../%s%s" $base $suffix -}}
+{{- end -}}
 <a href="{{ $dest | safeURL }}" {{- with .Title }} title="{{ . }}" {{ end -}} {{- if strings.HasPrefix $dest "http" }}
     target="_blank" rel="noopener" {{ end -}}>
     {{- .Text | safeHTML -}}
