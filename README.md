@@ -229,6 +229,16 @@ redirect_to: https://downloads.apache.org/kafka/KEYS
 
 This generates a standard HTML meta-refresh redirect. Note that this is a client-side redirect; command-line tools like `curl` will not follow it automatically unless they parse the HTML.
 
+### Links Between Docs Pages
+
+Use the relative path of the `.md` file, so the link works on both GitHub and the website:
+
+```markdown
+[Streams](../streams/_index.md)
+```
+
+Use `{version}` only for generated files such as Javadoc.
+
 ### Dynamic Version Linking
 
 To maintain version-agnostic documentation, we use a custom system that dynamically resolves version numbers in links and included files. This avoids the need to manually update hundreds of version strings (e.g., from "43" to "44") when releasing a new version.

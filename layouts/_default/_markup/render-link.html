@@ -11,6 +11,19 @@
 {{- end -}}
 {{- $dest = replace $dest "{version}" $version -}}
 {{- end -}}
+{{- /* Relative links to Markdown files (e.g. ../design/design.md#anchor) work on GitHub.
+       Resolve them to the URL of the page, so that the same link also works on the site. */ -}}
+{{- $u := urls.Parse $dest -}}
+{{- if and (not $u.IsAbs) (not (strings.HasPrefix $u.Path "/")) (strings.HasSuffix $u.Path ".md") -}}
+{{- with .Page.GetPage $u.Path -}}
+{{- $dest = .RelPermalink -}}
+{{- with $u.Fragment -}}
+{{- $dest = printf "%s#%s" $dest . -}}
+{{- end -}}
+{{- else -}}
+{{- errorf "render-link: page %q not found, linked from %q" $u.Path .Page.Path -}}
+{{- end -}}
+{{- end -}}
 <a href="{{ $dest | safeURL }}" {{- with .Title }} title="{{ . }}" {{ end -}} {{- if strings.HasPrefix $dest "http" }}
     target="_blank" rel="noopener" {{ end -}}>
     {{- .Text | safeHTML -}}
