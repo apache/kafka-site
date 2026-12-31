@@ -13,16 +13,17 @@
  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  See the License for the specific language governing permissions and
  limitations under the License.
-*/}}<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <title>{{ .Title }}</title>
-  <link rel="canonical" href="{{ .Params.redirect_to }}">
-  <meta name="robots" content="noindex">
-  <meta http-equiv="refresh" content="0; url={{ .Params.redirect_to }}">
-</head>
-<body>
-  <p>Redirecting to <a href="{{ .Params.redirect_to }}">{{ .Title }}</a>&hellip;</p>
-</body>
-</html>
+*/}}{{ define "main" }}
+<section class="section">
+    <div class="container py-4" style="margin-top: 1rem;">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <h1 class="mb-4">{{ .Title }}</h1>
+                <div class="td-content">
+                    <p>Redirecting to <a href="{{ .Params.redirect_to }}">{{ .Title }}</a> on the Apache Kafka Confluence wiki&hellip;</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{{ end }}

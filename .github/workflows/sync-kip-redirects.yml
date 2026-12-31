@@ -40,6 +40,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           BRANCH: kip-redirects-sync
         run: |
+          # Fetch all pages under the Confluence KIP tree and create local redirect files for new KIPs.
           python3 scripts/sync_kip_redirects.py
 
           NEW=$(git status --porcelain -uall content/en/kip/ | wc -l | tr -d ' ')
@@ -54,6 +55,7 @@ jobs:
           git checkout -B "$BRANCH"
           git add content/en/kip/
 
+          # Reuse an existing open PR/branch so new KIPs keep accumulating in one PR until merged.
           EXISTING_PR=$(gh pr list --head "$BRANCH" --base markdown --state open --json number --jq '.[0].number // empty')
           if [ -n "$EXISTING_PR" ] && git fetch origin "$BRANCH" 2>/dev/null; then
             if git diff --cached --quiet "origin/${BRANCH}" -- content/en/kip/; then

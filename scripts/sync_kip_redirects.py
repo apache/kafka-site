@@ -17,13 +17,14 @@
 """Generate Hugo redirect pages in content/en/kip/ from Confluence's KIP page tree."""
 
 import json
+import logging
 import pathlib
 import re
-import sys
 import urllib.request
 
 BASE = "https://cwiki.apache.org/confluence"
 ROOT_PAGE_ID = "50859233"
+OUT_DIR = pathlib.Path("content/en/kip")
 KIP_RE = re.compile(r"^\s*KIP[\s\-_:]+(\d+)\b", re.IGNORECASE)
 TINY_RE = re.compile(r"^/x/[A-Za-z0-9_-]+$")
 
@@ -35,18 +36,14 @@ def fetch_children():
         with urllib.request.urlopen(url, timeout=30) as resp:
             data = json.loads(resp.read())
         pages.extend(data.get("results", []))
-        nxt = data.get("_links", {}).get("next")
-        url = f"{BASE}{nxt}" if nxt else None
+        next_path = data.get("_links", {}).get("next")
+        url = f"{BASE}{next_path}" if next_path else None
     return pages
 
 
 def main():
-    out_dir = (
-        pathlib.Path(sys.argv[1])
-        if len(sys.argv) > 1
-        else pathlib.Path(__file__).resolve().parent.parent / "content" / "en" / "kip"
-    )
-    out_dir.mkdir(parents=True, exist_ok=True)
+    logging.basicConfig(format="%(levelname)s: %(message)s", level=logging.INFO)
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
 
     # Sort by page ID so the oldest page wins deterministically if a KIP number is duplicated.
     by_kip = {}
@@ -56,18 +53,25 @@ def main():
         if not m or not TINY_RE.match(tiny):
             continue
         num = int(m.group(1))
-        if num > 0 and num not in by_kip:
-            by_kip[num] = f"{BASE}{tiny}"
+        if num <= 0:
+            continue
+        if num in by_kip:
+            logging.warning(
+                "Duplicate KIP-%d ignored: page %s (%r); keeping %s",
+                num, page["id"], page.get("title", ""), by_kip[num],
+            )
+            continue
+        by_kip[num] = f"{BASE}{tiny}"
 
-    added = []
+    added = 0
     for num, url in sorted(by_kip.items()):
-        path = out_dir / f"{num}.md"
+        path = OUT_DIR / f"{num}.md"
         if path.exists():
             continue
         path.write_text(f'---\ntitle: "KIP-{num}"\nredirect_to: "{url}"\n---\n', encoding="utf-8")
-        added.append(num)
+        added += 1
 
-    print(f"Added {len(added)} KIP redirect(s).")
+    logging.info("Added %d KIP redirect(s).", added)
 
 
 if __name__ == "__main__":
