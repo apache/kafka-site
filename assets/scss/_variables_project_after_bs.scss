@@ -414,3 +414,9 @@ body,
   overflow-y: visible !important;
   height: auto !important;
 }
+
+/* Fix config and protocol names hidden under the navbar */
+.td-content h4 > a[id],
+.td-content h5 > a[name] {
+  scroll-margin-top: 5rem;
+}
