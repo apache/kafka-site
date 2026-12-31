@@ -1,0 +1,73 @@
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#    http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+name: Sync KIP Redirects
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+jobs:
+  sync:
+    if: github.event_name == 'workflow_dispatch' || github.repository == 'apache/kafka-site'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+
+    steps:
+      - name: Checkout markdown branch
+        uses: actions/checkout@v4
+        with:
+          ref: markdown
+          persist-credentials: true
+
+      - name: Sync KIP redirects and open PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BRANCH: kip-redirects-sync
+        run: |
+          python3 scripts/sync_kip_redirects.py
+
+          NEW=$(git status --porcelain -uall content/en/kip/ | wc -l | tr -d ' ')
+          if [ "$NEW" -eq 0 ]; then
+            echo "No new KIP redirects."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git checkout -B "$BRANCH"
+          git add content/en/kip/
+
+          EXISTING_PR=$(gh pr list --head "$BRANCH" --base markdown --state open --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING_PR" ] && git fetch origin "$BRANCH" 2>/dev/null; then
+            if git diff --cached --quiet "origin/${BRANCH}" -- content/en/kip/; then
+              echo "Open PR #${EXISTING_PR} is already up to date."
+              exit 0
+            fi
+          fi
+
+          TITLE="MINOR: Add ${NEW} new KIP redirect(s)"
+          git commit -m "$TITLE"
+          git push --force origin "$BRANCH"
+
+          if [ -n "$EXISTING_PR" ]; then
+            gh pr edit "$EXISTING_PR" --title "$TITLE"
+          else
+            gh pr create --base markdown --head "$BRANCH" --title "$TITLE" --body "Automated sync of new KIP redirects from Confluence."
+          fi
