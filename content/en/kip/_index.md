@@ -1,8 +1,11 @@
 ---
 title: "Kafka Improvement Proposals (KIPs)"
+type: simple
+layout: single
 outputs:
   - HTML
 cascade:
+  type: simple
   outputs:
     - HTML
   no_search: true
