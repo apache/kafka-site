@@ -2222,6 +2222,17 @@
 </tbody></table>
 </li>
 <li>
+<h4><a id="max.partitions.per.fetch.session"></a><a id="brokerconfigs_max.partitions.per.fetch.session" href="#brokerconfigs_max.partitions.per.fetch.session">max.partitions.per.fetch.session</a></h4>
+<p>The maximum number of partitions a single incremental fetch session may cache. Full fetch requests with more partitions, and incremental fetch requests that would grow a session beyond it, are served without a session instead of being rejected. Replica fetchers whose partitions from one leader exceed this limit lose incremental fetch sessions entirely, so raise it (or num.replica.fetchers) on brokers with very large per-leader partition counts.</p>
+<table><tbody>
+<tr><th>Type:</th><td>int</td></tr>
+<tr><th>Default:</th><td>10000</td></tr>
+<tr><th>Valid Values:</th><td>[1,...]</td></tr>
+<tr><th>Importance:</th><td>medium</td></tr>
+<tr><th>Update Mode:</th><td>read-only</td></tr>
+</tbody></table>
+</li>
+<li>
 <h4><a id="max.request.partition.size.limit"></a><a id="brokerconfigs_max.request.partition.size.limit" href="#brokerconfigs_max.request.partition.size.limit">max.request.partition.size.limit</a></h4>
 <p>The maximum number of partitions can be served in one request.</p>
 <table><tbody>
@@ -3803,6 +3814,17 @@
 <tr><th>Valid Values:</th><td></td></tr>
 <tr><th>Importance:</th><td>low</td></tr>
 <tr><th>Update Mode:</th><td>per-broker</td></tr>
+</tbody></table>
+</li>
+<li>
+<h4><a id="ssl.max.net.write.buffer.bytes"></a><a id="brokerconfigs_ssl.max.net.write.buffer.bytes" href="#brokerconfigs_ssl.max.net.write.buffer.bytes">ssl.max.net.write.buffer.bytes</a></h4>
+<p>Maximum size of a connection's TLS network write buffer. It holds a TLS record of output, and grows beyond a TLS record only for unsent TLS post-handshake messages, such as KeyUpdates, which the JDK wraps in 43 bytes each. The post-handshake messages a read produces are sent together once the read ends, if the socket takes them. The engine needs room for a whole TLS record, about 16KB, to wrap each message, so the buffer may grow to two TLS records, and sends what it holds rather than grow past that. It grows further only while the socket does not take the bytes, and the connection closes rather than grow it past this. It shrinks back to one TLS record at the end of a read, once the bytes are sent. Clients always use the default. Applies to new connections.</p>
+<table><tbody>
+<tr><th>Type:</th><td>int</td></tr>
+<tr><th>Default:</th><td>131072 (128 kibibytes)</td></tr>
+<tr><th>Valid Values:</th><td>[65536,...,1048576]</td></tr>
+<tr><th>Importance:</th><td>low</td></tr>
+<tr><th>Update Mode:</th><td>cluster-wide</td></tr>
 </tbody></table>
 </li>
 <li>
